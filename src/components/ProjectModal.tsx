@@ -1,7 +1,32 @@
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { X, GitBranch, ExternalLink } from "lucide-react";
 import type { Project } from "../data/projects";
-export default function ProjectModal({ project, onClose }: { project: Project | null; onClose: () => void }) {
+
+export default function ProjectModal({
+  project,
+  onClose,
+}: {
+  project: Project | null;
+  onClose: () => void;
+}) {
+  const [activeImg, setActiveImg] = useState(0);
+
+  // Reset the active image every time a new project is opened
+  useEffect(() => {
+    setActiveImg(0);
+  }, [project?.slug]);
+
+  // Lock body scroll while modal is open
+  useEffect(() => {
+    if (!project) return;
+    const original = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = original;
+    };
+  }, [project]);
+
   return (
     <AnimatePresence>
       {project && (
@@ -15,28 +40,72 @@ export default function ProjectModal({ project, onClose }: { project: Project | 
             onClick={(e) => e.stopPropagation()}
             className="bg-surface max-w-3xl w-full rounded-2xl overflow-hidden max-h-[90vh] overflow-y-auto border border-white/10"
           >
+            {/* ── Image Gallery ───────────────────────────── */}
             <div className="relative">
-              <div
-                role="img"
-                aria-label={`${project.name} preview`}
-                className="w-full aspect-video bg-gradient-to-br from-accent/30 via-surface to-black/40"
-              />
-              <button onClick={onClose} className="absolute top-4 right-4 p-2 rounded-full bg-black/50 hover:bg-black text-white transition" aria-label="Close">
+              <div className="aspect-video bg-black/40 overflow-hidden">
+                {project.images && project.images.length > 0 ? (
+                  <AnimatePresence mode="wait">
+                    <motion.img
+                      key={project.images[activeImg]}
+                      src={project.images[activeImg]}
+                      alt={`${project.name} screenshot ${activeImg + 1}`}
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.25 }}
+                      className="w-full h-full object-cover"
+                    />
+                  </AnimatePresence>
+                ) : (
+                  <div
+                    role="img"
+                    aria-label={`${project.name} preview`}
+                    className="w-full h-full bg-gradient-to-br from-accent/30 via-surface to-black/40"
+                  />
+                )}
+              </div>
+
+              <button
+                onClick={onClose}
+                className="absolute top-4 right-4 p-2 rounded-full bg-black/50 hover:bg-black text-white transition z-10"
+                aria-label="Close"
+              >
                 <X size={20} />
               </button>
+
+              {/* Thumbnails */}
+              {project.images && project.images.length > 1 && (
+                <div className="absolute bottom-3 left-3 right-3 flex gap-2 overflow-x-auto pb-1">
+                  {project.images.map((src, i) => (
+                    <button
+                      key={src}
+                      onClick={() => setActiveImg(i)}
+                      className={`flex-shrink-0 w-16 h-10 rounded-md overflow-hidden border-2 transition ${
+                        i === activeImg
+                          ? "border-accent"
+                          : "border-white/20 hover:border-white/50"
+                      }`}
+                      aria-label={`View image ${i + 1}`}
+                    >
+                      <img src={src} alt="" className="w-full h-full object-cover" />
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
-            
+
+            {/* ── Content ─────────────────────────────────── */}
             <div className="p-8 space-y-6">
               <div>
                 <h3 className="font-display text-3xl font-bold text-text">{project.name}</h3>
                 <p className="text-accent mt-2">{project.tagline}</p>
               </div>
-              
+
               <div>
                 <h4 className="font-semibold text-text mb-2">Overview</h4>
                 <p className="text-muted">{project.overview}</p>
               </div>
-              
+
               <div>
                 <h4 className="font-semibold text-text mb-2">Problem</h4>
                 <p className="text-muted">{project.problem}</p>

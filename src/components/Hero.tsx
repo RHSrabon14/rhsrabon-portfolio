@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { site } from "../data/site";
+import { getGreeting, formatClock } from "../data/greetings";
 
 const profileImages = [
   "/assets/profile/profile.jpg",
@@ -20,6 +21,14 @@ export default function Hero() {
     return () => clearInterval(interval);
   }, []);
 
+  // ── greeting + live clock ───────────────────────────────
+  const [now, setNow] = useState(new Date());
+  useEffect(() => {
+    const id = setInterval(() => setNow(new Date()), 1000);
+    return () => clearInterval(id);
+  }, []);
+  const greeting = getGreeting(now);
+
   return (
     <section id="home" className="relative min-h-screen flex items-center px-6 md:px-12 pt-28 overflow-hidden">
       <div className="max-w-7xl mx-auto grid md:grid-cols-[1.2fr_1fr] gap-12 items-center w-full z-10">
@@ -33,11 +42,39 @@ export default function Hero() {
             <span className="w-2 h-2 rounded-full bg-cyan animate-pulse" /> {site.status}
           </motion.div>
 
+          {/* ── Greeting + live clock ───────────────────── */}
+          <motion.div
+            initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.05 }}
+            className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2"
+          >
+            <div className="text-xl md:text-2xl font-display text-text">
+              {greeting.timeGreeting}
+              {greeting.festival && (
+                <>
+                  <span className="mx-2 text-accent">·</span>
+                  <span className="text-accent">
+                    {greeting.festival} {greeting.emoji}
+                  </span>
+                </>
+              )}
+            </div>
+            <span className="text-xs md:text-sm font-mono text-muted tabular-nums px-3 py-1 rounded-full bg-white/5 border border-white/10">
+              {formatClock(now)}
+            </span>
+          </motion.div>
+
+          {/* ── Name Title ──────────────────────────────── */}
           <motion.h1
             initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
-            className="font-display text-6xl md:text-8xl font-bold tracking-tight leading-[0.95]"
+            className="font-display text-5xl md:text-7xl font-bold tracking-tight leading-[1.1]"
           >
-            {site.name}
+            <span className="block text-2xl md:text-4xl text-muted mb-2 font-medium">
+              Hi 👋, I'm
+            </span>
+            <span className="bg-gradient-to-r from-white via-text to-muted bg-clip-text text-transparent">
+              {site.name}
+            </span>
           </motion.h1>
 
           <motion.p

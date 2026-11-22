@@ -4,7 +4,7 @@ export type Certificate = {
   date?: string;
   credentialId?: string;
   verifyUrl?: string;
-  pdfUrl: string; 
+  pdfUrl: string;
 };
 
 export const certificates: Certificate[] = [
@@ -16,4 +16,6 @@ export const certificates: Certificate[] = [
   { title: "AI-Powered Communication", issuer: "Grameenphone Academy", pdfUrl: "/assets/certificates/ai_communication.pdf" },
   { title: "MERN Full Stack Development", issuer: "Grameenphone Academy", pdfUrl: "/assets/certificates/mern_stack.pdf" },
   { title: "Web Application Development with Python", issuer: "NSDA", pdfUrl: "/assets/certificates/nsda_python.pdf" },
+  { title: "Web Design Level-3", issuer: "NSDA", pdfUrl: "/assets/certificates/nsda_web_design_l3.pdf" },
+  { title: "IT Support Service Level-3", issuer: "NSDA", pdfUrl: "/assets/certificates/nsda_it_support_l3.pdf" },
 ];
