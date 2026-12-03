@@ -1,15 +1,17 @@
 export type ResearchInterest = {
   title: string;
   description: string;
-  icon: string; // We will use this to match an icon in the component
+  icon: string;
 };
 
 export type ResearchProject = {
   title: string;
+  authors: string;
   abstract: string;
   status: "ongoing" | "completed" | "planned";
   methodology?: string;
   supervisor?: string;
+  pdfUrl?: string; // New field for the PDF
 };
 
 export const interests: ResearchInterest[] = [
@@ -35,5 +37,12 @@ export const interests: ResearchInterest[] = [
   }
 ];
 
-// Currently empty, but ready for you to add projects later!
-export const researchProjects: ResearchProject[] = [];
+export const researchProjects: ResearchProject[] = [
+  {
+    title: "Design and Implementation of an IoT-Enabled Elderly Safety Monitoring System with Wearable Fall Detection and Remote Health Monitoring",
+    authors: "Rashedul Hasan Srabon, Sabbir Hossain",
+    abstract: "An IoT-based safety system designed to help families monitor elderly relatives living alone. The system integrates wearable sensors for real-time heart rate and SpO₂ monitoring, fall detection, and alert pipelines, providing peace of mind and enabling faster response during emergencies.",
+    status: "completed",
+    pdfUrl: "/assets/research/elderSafe_research.pdf"
+  }
+];
