@@ -20,17 +20,29 @@ export default function About() {
 
           <div className="space-y-6 text-lg text-muted leading-relaxed">
             <p>
-              I'm <span className="text-text font-medium">Rashedul Hasan Srabon</span>, a BCSE student at the 
+              I'm <span className="text-text font-medium">Rashedul Hasan Srabon</span>, a BCSE student at the{" "}
               International University of Business Agriculture and Technology (IUBAT), Dhaka, Bangladesh.
             </p>
             <p>
-              My work sits at the intersection of three connected areas: <span className="text-text">Full-Stack Development</span>, 
-              <span className="text-text"> Computer Networking</span>, and <span className="text-text">IoT & Smart Systems</span>. 
-              I enjoy building applications that connect reliable backend services, interactive user interfaces, real-time data, and hardware to create practical solutions.
+              My work sits at the intersection of four connected areas:{" "}
+              <span className="text-text">Full-Stack Development</span>,{" "}
+              <span className="text-text">Computer Networking</span>,{" "}
+              <span className="text-text">Cybersecurity</span>, and{" "}
+              <span className="text-text">IoT & Smart Systems</span>. I enjoy building applications that connect
+              reliable backend services, interactive user interfaces, real-time data, and hardware to create
+              practical solutions.
             </p>
             <p>
-              I believe technology is most valuable when it solves real problems and makes people's lives better — 
+              Alongside my studies, I've worked in customer-facing roles — from retail sales operations to
+              IT-enabled services — which taught me how to communicate clearly, resolve problems under pressure,
+              and work with cross-functional teams.
+            </p>
+            <p>
+              I believe technology is most valuable when it solves real problems and makes people's lives better —
               especially in healthcare, safety, and education.
+            </p>
+            <p className="text-text font-medium italic">
+              "Technology should solve real-world problems and create a positive impact on people's lives."
             </p>
           </div>
         </motion.div>
@@ -38,14 +50,31 @@ export default function About() {
         {/* Timeline / Journey */}
         <div className="mt-24">
           <h3 className="font-display text-2xl font-semibold mb-8 text-text">My Journey</h3>
-          
+
           <div className="space-y-6 border-l-2 border-white/10 pl-6 ml-3">
             {[
-              { year: "Present", title: "BCSE at IUBAT", desc: "Pursuing a Bachelor of Computer Science and Engineering, focusing on software engineering, networking, and IoT." },
-              { year: "2024", title: "Full-Stack & IoT Projects", desc: "Building ElderSafe (IoT elderly monitoring) and Smart IUBAT Bus Tracking using MERN, FastAPI, and ESP32." },
-              { year: "2023", title: "Networking & Certifications", desc: "Completed Cisco CCNA coursework, IBM Data Science, and Grameenphone Academy certifications." },
+              {
+                year: "Present",
+                title: "BCSE at IUBAT",
+                desc: "Pursuing a Bachelor of Computer Science and Engineering with a focus on software engineering, networking, cybersecurity, and IoT. Published research on an IoT-enabled elderly safety monitoring system.",
+              },
+              {
+                year: "2024",
+                title: "Full-Stack, IoT & Networking Projects",
+                desc: "Built ElderSafe (IoT elderly monitoring) and Smart IUBAT Bus Tracking using MERN, FastAPI, and ESP32. Designed four enterprise networking labs covering WAN routing, ACL-based security, hub-and-spoke SoHo networks, and a 12th-floor campus LAN with OSPF and IPsec VPN.",
+              },
+              {
+                year: "2023",
+                title: "Work Experience & Certifications",
+                desc: "Worked as Executive, Sales Operation at Samsung Mobile Showroom and as Customer Service Officer at Genex Infosys. Completed Cisco CCNA coursework, IBM Data Science, and Grameenphone Academy certifications.",
+              },
+              {
+                year: "2022",
+                title: "Customer Service & Foundations",
+                desc: "Started as Customer Service Officer at Genex Infosys Limited, handling inbound and outbound calls, CRM ticketing, and SOP-driven issue escalation. Built a strong foundation in communication and problem-solving.",
+              },
             ].map((item, i) => (
-              <motion.div 
+              <motion.div
                 key={i}
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
